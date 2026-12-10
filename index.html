@@ -51,7 +51,13 @@
       padding: 14px 20px;
       font-size: 13px;
       color: #777777;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
     }
+    footer a,
     footer button {
       background: none;
       border: none;
@@ -60,7 +66,11 @@
       cursor: pointer;
       font-size: 13px;
       font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
+    footer a:hover,
     footer button:hover {
       color: #111111;
     }
@@ -118,6 +128,15 @@
   </main>
 
   <footer>
+    <a href="https://www.instagram.com/quindoraspiel/" target="_blank" rel="noopener noreferrer" aria-label="Quindora auf Instagram (@quindoraspiel)">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+      <span>Instagram (@quindoraspiel)</span>
+    </a>
+    <span>·</span>
     <button type="button" onclick="document.getElementById('impressumModal').classList.add('active')">Impressum</button>
   </footer>
 
