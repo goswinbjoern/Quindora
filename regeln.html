@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spielregeln – Die Magische Akademie von Quindora</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #1e1c1a;
+      --muted: #5c5750;
+      --accent: #2b59c3;
+      --border: #e5e0d8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .notice {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    section h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+
+    section h3 {
+      margin: 1.1rem 0 0.35rem;
+      font-size: 1.05rem;
+    }
+
+    ul, ol {
+      padding-left: 1.25rem;
+      margin: 0.5rem 0 0;
+    }
+
+    li + li {
+      margin-top: 0.45rem;
+    }
+
+    .pdf-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="/">← Zurück zur Startseite</a>
+
+    <header>
+      <h1>Spielregeln: Die Magische Akademie von Quindora</h1>
+      <p class="subtitle">15 Tage Zeit, um den schlafenden Ur-Drachen zu überlisten und Edelsteine für die Aufnahme zu sammeln</p>
+    </header>
+
+    <div class="notice">
+      <strong>Vorabversion:</strong> Diese Spielübersicht basiert auf dem aktuellen Stand der Anleitung vor der Kampagne. Einzelne Kartenwerte, Formulierungen oder Zusatzdecks können bis zur finalen Druckfassung noch verfeinert werden.
+    </div>
+
+    <section>
+      <h2>1. Spielziel & Siegbedingungen</h2>
+      <p>
+        Als junge Schützlinge wollt ihr in die Magische Akademie von Quindora aufgenommen werden. Innerhalb von maximal <strong>15 Tagen</strong> (Runden) schleicht ihr euch an die Schatztruhe des schlafenden Ur-Drachen, um Edelsteine zu sammeln.
+      </p>
+      <ul>
+        <li><strong>Ziel:</strong> Wer zuerst <strong>15 Edelsteine</strong> erreicht, löst das Spielende aus – der laufende Tag wird noch zu Ende gespielt, damit alle gleich viele Züge haben.</li>
+        <li><strong>Ende nach Tag 15:</strong> Erreicht niemand 15 Edelsteine, endet das Spiel nach Tag 15. Es gewinnt, wer die meisten Edelsteine besitzt (bei Gleichstand entscheidet mehr Gold, danach mehr verbliebene Handkarten).</li>
+        <li><strong>Gold & Würfel:</strong> 1 Gold entspricht 1 Goldmünze und hilft euch dabei, Würfelergebnisse zu verbessern (pro ausgegebenes Gold +1 auf den Wurf).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Ablauf eines Tages (Phasen A–C)</h2>
+      <p>Jeder der bis zu 15 Tage läuft in drei Phasen ab:</p>
+      <ol>
+        <li><strong>Phase A – Ereigniskarte:</strong> Der Startspieler zieht die oberste Ereigniskarte und liest sie vor; ihr Effekt gilt für alle. Liegt vor dem aktiven Spieler eine Hexenkarte (Fluch), wird sie nun umgedreht und abgehandelt.</li>
+        <li><strong>Phase B – Karte ziehen & ausspielen:</strong> Du ziehst 1 Charakterkarte. Optional kannst du ein Set aus 3 gleichen Karten für einen Dauerbonus auf dein Spielerboard legen (2. Set kostet 2 Gold, 3. Set 5 Gold) und bis zu 2 Handkarten ausspielen (sofern der Kartentext den Zeitpunkt erlaubt).</li>
+        <li><strong>Phase C – Würfeln & Schatztruhe:</strong> Du würfelst mit deinen 3 Würfeln und kannst passende Handkarten, Dauerboni oder Gold einsetzen. Erreichst du die Zielsumme, ziehst du eine Schatztruhenkarte und rückst auf der Edelsteinleiste vor. Bei einem Fehlversuch gibt es als Trost 1 Gold.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>3. Zielwerte & Sonderfall Tag 12</h2>
+      <ul>
+        <li><strong>Tag 1–9:</strong> Zielsumme für die Schatztruhe ist mindestens <strong>13</strong>.</li>
+        <li><strong>Tag 10–15:</strong> Zielsumme steigt auf mindestens <strong>15</strong>.</li>
+        <li><strong>Besondere Würfe:</strong> Drei oder vier gleiche Zahlen (1–5) bringen sofort 1 Gold, drei oder vier Sechsen sofort 1 Edelstein.</li>
+        <li><strong>Tag 12 („Der Drache wälzt sich im Schlaf“):</strong> Der Ur-Drache legt seine Pranke auf die Truhe. Du entscheidest dich vor dem Wurf, ob du mit Drachenkarten (je +2) gegen Zielwert 15 auf <strong>4 Edelsteine</strong> gehst (Misserfolg: -1 Edelstein) oder mit 1 Würfel vorsichtig Gold schnappst (1–2: 0 Gold, 3–5: 1 Gold, 6: 2 Gold).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Die Charaktere von Quindora</h2>
+      <ul>
+        <li><strong>Meister Ben-Ito (Zauberer):</strong> Der weise oberste Zauberer der Akademie hilft mit Zauberformeln, Würfelwürfen und Schutzschildern gegen Flüche.</li>
+        <li><strong>Aria (Hexe):</strong> Eine loyale schwarze Katzenhexe, die mit blitzschnellen Tricks hilft – aber schon am nächsten Tag auf der Seite eines Mitspielers stehen kann.</li>
+        <li><strong>Flyn (Hilfsbereiter Drache):</strong> Ein kleiner, friedlicher Drache, der müde Würfel antreibt und dabei hilft, dem Ur-Drachen Edelsteine zu entlocken.</li>
+        <li><strong>Cappy (Händlerin):</strong> Das tiefenentspannte Capybara zieht mit seinem Karren durch Quindora und lässt dich Gold geschickt eintauschen.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>5. Spielvarianten</h2>
+      <ul>
+        <li><strong>Sanfteres Spiel (ohne Konfrontation):</strong> Hexenkarten werden aussortiert und durch Karten der Händlerin Cappy ersetzt; das Spielerboard liegt auf der Händlerin-Seite.</li>
+        <li><strong>Profi-Variante:</strong> Keine kostenlosen Karten pro Tag, dafür 2 Startgold und eine offene 3er-Auslage, aus der Karten für je 1 Gold gekauft werden können.</li>
+        <li><strong>Solovariante („Die Einzelprüfung der Akademie“):</strong> 15 Tage lang alleine gegen den Ur-Drachen in den Stufen Lehrling, Akademiker und Großmeister – mit Wertung von „nicht bestanden“ bis „Meisterschüler der Akademie“.</li>
+      </ul>
+    </section>
+
+    <div class="pdf-box">
+      <div>
+        <strong>Regelheft als PDF</strong><br />
+        <span>Sobald dein fertiges PDF-Regelheft im Repository liegt, verlinke es hier direkt.</span>
+      </div>
+      <!-- Beispiel: href="Quindora-Anleitung.pdf" -->
+      <a class="btn" href="#pdf-folgt" aria-disabled="true">PDF folgt in Kürze</a>
+    </div>
+  </main>
+</body>
+</html>
