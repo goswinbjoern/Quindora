@@ -115,8 +115,10 @@
     }
     .modal-box {
       background: #ffffff;
-      max-width: 480px;
+      max-width: 520px;
       width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
       padding: 28px 32px;
       border-radius: 10px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
@@ -127,10 +129,16 @@
     }
     .modal-box h2 {
       font-size: 20px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+    .modal-box h3 {
+      font-size: 16px;
+      margin-top: 18px;
+      margin-bottom: 8px;
     }
     .modal-box p {
       margin-bottom: 12px;
+      font-size: 14px;
     }
     .close-btn {
       position: absolute;
@@ -141,8 +149,11 @@
       font-size: 22px;
       cursor: pointer;
       color: #666666;
+      padding: 4px;
+      line-height: 1;
     }
-    .close-btn:hover {
+    .close-btn:hover,
+    .close-btn:focus {
       color: #000000;
     }
   </style>
@@ -168,13 +179,13 @@
       <span>Instagram (@quindoraspiel)</span>
     </a>
     <span>·</span>
-    <button type="button" onclick="document.getElementById('impressumModal').classList.add('active')">Impressum</button>
+    <button type="button" id="openImpressumBtn" aria-haspopup="dialog" aria-controls="impressumModal">Impressum & Datenschutz</button>
   </footer>
 
-  <div class="modal-overlay" id="impressumModal" onclick="if(event.target === this) this.classList.remove('active')">
+  <div class="modal-overlay" id="impressumModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
-      <button type="button" class="close-btn" aria-label="Schließen" onclick="document.getElementById('impressumModal').classList.remove('active')">×</button>
-      <h2>Impressum</h2>
+      <button type="button" class="close-btn" id="closeImpressumBtn" aria-label="Schließen">×</button>
+      <h2 id="modalTitle">Impressum</h2>
       <p>
         <strong>Angaben gemäß § 5 DDG:</strong><br>
         Quadratwürfel Games<br>
@@ -186,8 +197,47 @@
         <strong>Kontakt:</strong><br>
         E-Mail: Bjoern@quindora.de
       </p>
+
+      <h3>Datenschutz</h3>
+      <p>
+        <strong>Server-Logs:</strong> Beim Aufruf dieser Seite werden durch den Hosting-Anbieter (GitHub Pages) technisch bedingt Verbindungsdaten wie IP-Adresse und Zeitpunkt des Zugriffs verarbeitet, um den sicheren Betrieb zu gewährleisten.
+      </p>
+      <p>
+        <strong>Google Analytics:</strong> Diese Website nutzt Google Analytics 4 (Google Ireland Limited) zur statistischen Auswertung der Besucherzugriffe. Hierbei können Cookies eingesetzt und pseudonymisierte Nutzungsdaten an Google übermittelt werden. Weitere Informationen findest du in der Datenschutzerklärung von Google.
+      </p>
     </div>
   </div>
+
+  <script>
+    const modal = document.getElementById('impressumModal');
+    const openBtn = document.getElementById('openImpressumBtn');
+    const closeBtn = document.getElementById('closeImpressumBtn');
+
+    function openModal() {
+      modal.classList.add('active');
+      closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+  </script>
 
 </body>
 </html>
